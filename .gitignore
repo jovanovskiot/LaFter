@@ -1,0 +1,20 @@
+# Build output
+flashcards-desktop/node_modules/
+flashcards-desktop/src-tauri/target/
+flashcards-desktop/src-tauri/gen/
+*.log
+
+# Working backups of older frontends
+backup-*/
+
+# The Android port lives in its own tree
+flashcards-android/
+
+# Older standalone variants and study documents stay out of the repo.
+# Only the regenerated browser app is published.
+/*.html
+!/flashcards-mathjax.html
+/*.md
+!/README.md
+!/flashcards-mathjax-guide.md
+!/flashcards-conversion-guide.md
