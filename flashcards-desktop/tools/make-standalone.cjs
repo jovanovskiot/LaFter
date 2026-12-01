@@ -15,6 +15,7 @@ const path = require("path");
 const desktop = path.resolve(__dirname, "..");
 const dist = path.join(desktop, "dist");
 const outFile = path.resolve(desktop, "..", "flashcards-mathjax.html");
+const indexFile = path.resolve(desktop, "..", "index.html");
 
 const read = (file) => fs.readFileSync(path.join(dist, file), "utf8");
 const escapeScript = (source) => source.replace(/<\/script/gi, "<\\/script");
@@ -75,7 +76,11 @@ html = replaceOnce(
 );
 
 fs.writeFileSync(outFile, html);
+// GitHub Pages serves index.html from the repository root; keep the two in
+// lockstep so a Pages copy never drifts from the released build.
+fs.writeFileSync(indexFile, html);
 console.log(JSON.stringify({
   out: path.relative(desktop, outFile),
+  index: path.relative(desktop, indexFile),
   bytes: html.length
 }));

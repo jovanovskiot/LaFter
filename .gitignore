@@ -14,6 +14,7 @@ flashcards-android/
 # Only the regenerated browser app is published.
 /*.html
 !/flashcards-mathjax.html
+!/index.html
 /*.md
 !/README.md
 !/flashcards-mathjax-guide.md

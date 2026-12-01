@@ -16,6 +16,7 @@ flashcards-desktop/       Tauri app
   src-tauri/              Rust: storage, commands, menus, lifecycle
   tools/                  frontend extraction + standalone generator
 flashcards-mathjax.html   generated browser build (all libraries inlined)
+index.html                identical copy for GitHub Pages
 flashcards-mathjax-guide.md
 flashcards-conversion-guide.md
 ```
@@ -58,7 +59,8 @@ npm run standalone
 
 That writes `../flashcards-mathjax.html` with the stylesheet, app, storage
 bridge and every vendor library inlined, and embeds the asset accessor that
-lets the browser build's **Save as .html** work from `file://`.
+lets the browser build's **Save as .html** work from `file://`. It writes the
+same bytes to `../index.html`, which is the file GitHub Pages serves.
 
 ## Features
 
