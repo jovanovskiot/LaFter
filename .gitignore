@@ -13,5 +13,6 @@ flashcards-android/
 !/index.html
 /*.md
 !/README.md
+!/THIRD_PARTY_NOTICES.md
 !/flashcards-mathjax-guide.md
 !/flashcards-conversion-guide.md

@@ -38,3 +38,13 @@ git push
 ```
 
 GitHub Pages serves `index.html`.
+
+## License
+
+Copyright (C) 2026 Teodor Jovanovski.
+
+This project is licensed under the GNU General Public License v3.0 only
+(GPL-3.0-only). See [`LICENSE`](LICENSE).
+
+The embedded libraries remain under their own licenses; see
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
