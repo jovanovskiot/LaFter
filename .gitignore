@@ -1,11 +1,7 @@
-# Build output
-flashcards-desktop/node_modules/
-flashcards-desktop/src-tauri/target/
-flashcards-desktop/src-tauri/gen/
-*.log
-
-# Working backups of older frontends
+# Retired local Tauri build (not part of this repository anymore)
+flashcards-desktop/
 backup-*/
+*.log
 
 # The Android port lives in its own tree
 flashcards-android/

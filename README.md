@@ -1,75 +1,40 @@
 # Flashcards
 
-Markdown + MathJax flashcards. Two builds share one frontend:
+A single-file Markdown + MathJax flashcard app that runs directly in the browser.
 
-- **Desktop** — a Tauri 2 application whose Rust side owns the window, native
-  menus, storage, atomic writes, backups and save dialogs.
-- **Browser** — a single self-contained `flashcards-mathjax.html` that works
-  offline from the local filesystem.
+- `flashcards-mathjax.html` — the complete app, with MathJax, Markdown, sanitizing, ZIP, PDF and QR libraries embedded.
+- `index.html` — an identical copy used by GitHub Pages.
+- `flashcards-mathjax-guide.md` — feature tour and session formats.
+- `flashcards-conversion-guide.md` — LaTeX-to-Markdown conversion guide.
 
-## Layout
-
-```
-flashcards-desktop/       Tauri app
-  dist/                   frontend (plain HTML/CSS/JS, no bundler)
-    vendor/               MathJax, marked, DOMPurify, fflate, jsPDF, qrcode
-  src-tauri/              Rust: storage, commands, menus, lifecycle
-  tools/                  frontend extraction + standalone generator
-flashcards-mathjax.html   generated browser build (all libraries inlined)
-index.html                identical copy for GitHub Pages
-flashcards-mathjax-guide.md
-flashcards-conversion-guide.md
-```
-
-## Using the browser build
-
-Open `flashcards-mathjax.html` directly. Everything — including MathJax's SVG
-fonts — is embedded, so it runs without a network connection. Data is kept in
-the browser's local storage for that file.
-
-**Save as .html** produces a portable copy with the current library baked in.
-Those copies contain the app shell plus their session data; their vendor
-libraries still load from jsDelivr, so opening one needs a network connection.
-A copy can itself export again.
-
-## Building the desktop app
-
-Prerequisites: Node, Rust, and the Tauri Linux dependencies (`webkit2gtk-4.1`,
-`libgtk-3-dev`, `librsvg2-dev`, `libayatana-appindicator3-dev`, `patchelf`).
-
-```
-cd flashcards-desktop
-npm install
-npm run dev        # development
-npm run build      # release binary in src-tauri/target/release
-```
-
-Data lives in `~/.local/share/com.teodor.flashcards/` on Linux and
-`%APPDATA%\com.teodor.flashcards\` on Windows: `entries.json` plus rotating
-backups. A corrupt file is quarantined rather than discarding the library.
-
-## Regenerating the browser build
-
-`dist/` is the source of truth for the interface. After changing it:
-
-```
-cd flashcards-desktop
-npm run standalone
-```
-
-That writes `../flashcards-mathjax.html` with the stylesheet, app, storage
-bridge and every vendor library inlined, and embeds the asset accessor that
-lets the browser build's **Save as .html** work from `file://`. It writes the
-same bytes to `../index.html`, which is the file GitHub Pages serves.
+Everything is embedded, so the app works offline from `file://` or from GitHub Pages without any network requests.
 
 ## Features
 
-Math is protected before Markdown parsing and typeset with MathJax 3.2 (TeX →
-SVG). Sessions are stored as a library with search, sorting, `.md`/`.zip`/`.json`
-import, session export, Markdown/PDF/print export, QR transfer and an
-experimental ultrasonic transfer to the Android build. The source and rendered
-panes each have a Contents list that keeps the reading position when a pane is
-shown or hidden.
+- Markdown source with a live rendered preview and a beginner-friendly formatting toolbar (headings, bold, italic, lists, quotes, code, links, math).
+- MathJax 3.2 TeX → SVG rendering, including display math and common environments.
+- Session library with search, sorting, rename, duplicate and delete.
+- Import Markdown, text, session JSON, session ZIP, or a full backup ZIP from **Sessions → Import…**.
+- Export a session as `.zip`, export the rendered document to PDF, or print it.
+- **Backup all sessions** creates one ZIP containing a manifest, library index and one session ZIP per document. Restoring a backup merges the sessions into the current library without replacing anything.
+- Hidden/revealed marks are preserved through autosave, import/export and backup restore.
+- QR and experimental sound transfer for sending sessions to the Android app.
 
-See `flashcards-mathjax-guide.md` for the full feature tour and the session
-transfer formats.
+## Storage
+
+Sessions are stored in the browser's `localStorage` for the file or origin that opened the app. Autosave is automatic. Use **Backup all sessions** regularly if the document library matters; clearing browser data will remove local sessions.
+
+The app also reads legacy autosaves and baked `.html` files from older versions.
+
+## Updating the published app
+
+There is no build step. Edit `flashcards-mathjax.html`, then copy it over `index.html`:
+
+```bash
+cp flashcards-mathjax.html index.html
+git add flashcards-mathjax.html index.html
+git commit -m "Update flashcards app"
+git push
+```
+
+GitHub Pages serves `index.html`.

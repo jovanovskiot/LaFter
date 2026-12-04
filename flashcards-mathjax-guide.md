@@ -11,6 +11,19 @@ This app intentionally accepts a simpler authoring format:
 - **Markdown** for headings, paragraphs, lists, emphasis, links, code, and tables.
 - **TeX math** for equations, delimited with `$...$`, `$$...$$`, `\(...\)`, or `\[...\]`.
 
+## Formatting toolbar
+
+The source pane has a toolbar for people who do not know Markdown yet. It inserts ordinary Markdown at the cursor or around the selection:
+
+- **Title / H2 / H3** add heading markers.
+- **B / I / S** wrap the selection in `**`, `*` or `~~`.
+- **List / 1. List / Quote** prefix every selected line.
+- **Code** wraps inline code; **Code block** inserts a fenced block.
+- **Link** asks for a URL and inserts `[text](url)`.
+- **$x$ / $$x$$** insert inline or display math.
+
+Pressing the same button again removes the markers. `Ctrl/Cmd+B` and `Ctrl/Cmd+I` work as shortcuts. The rendered preview on the right updates automatically.
+
 ## Writing math
 
 Inline math:
@@ -62,7 +75,7 @@ d &= e + f
 
 ## Editing from the rendered view
 
-On the HTML and desktop builds, right-click **empty space** in the rendered pane (not a word, equation, link, or image). The app menu shows `Line N` plus:
+In the browser build, right-click **empty space** in the rendered pane (not a word, equation, link, or image). The app menu shows `Line N` plus:
 
 - **Find in source** — opens the Markdown pane and puts the caret on the closest source line.
 - **Copy source line** — copies that Markdown line.
@@ -85,8 +98,9 @@ The app is a session library, not a single document.
 - **New blank** starts an empty document; **New tutorial** seeds the Markdown tutorial (which is also what a first visit opens).
 - Each session autosaves its own text and hidden marks.
 - The editable name field in the file bar is the active session's name; exports use it.
-- **Import** adds `.md`, `.txt`, `.json`, or `.zip` as a new session instead of replacing the current one.
-- **Save as .html** bakes the whole library into one portable file. Opening that copy uses its own storage namespace, so its edits stay out of this library.
+- **Sessions → Import…** adds `.md`, `.txt`, `.json`, or `.zip` as a new session instead of replacing the current one. It also restores full backup ZIPs.
+- **Backup all sessions** in the file bar creates one ZIP with a manifest, a library index and one session ZIP per document. Restoring a backup merges its sessions into the current library; existing sessions are never replaced, and name collisions get a `(2)` suffix.
+- The backup button shows **No backup yet today** until a backup has been saved that day, then shows the time and session count. It stays clickable for another backup.
 
 Storage keys:
 
@@ -121,7 +135,7 @@ The session library has a **QR** button on every row. It opens a dialog with a Q
 - The scanner shows `Scanned k / N`; it keeps collecting frames until the checksum matches. If a scan fails, rescan the frames or use **Export session (.zip)** instead.
 - The dialog also has **Save JSON**, which writes the same payload as a normal session JSON file.
 
-QR transfer works in the HTML app (CDN), the desktop app (vendored), and Android (vendored). The Android scanner needs the camera permission; everything else stays local.
+QR transfer works in the browser app and Android. The Android scanner needs the camera permission; everything else stays local.
 
 ## Transferring a session with sound (experimental)
 
@@ -134,7 +148,7 @@ Every session row also has a **Sound** action. It plays the session as an 8-FSK 
 - The link is about 1.2 kbps (2.5 ms symbols). A small session takes a few seconds per loop; the compressed payload is capped at 4 KB, so larger sessions (including the 18.5 KB example) must use QR or a file.
 - This is experimental: speaker/microphone response at 19 kHz varies a lot, room noise matters, and the near-ultrasonic band is still audible to children and pets. It is a fun fallback, not a replacement for QR or file transfer.
 
-The audio protocol is implemented in the shared frontend (`app.js`), and the Android receiver is native (`SoundModem.kt` + `SoundReceiveActivity.kt`). There is no microphone receiver in the browser or desktop build yet; those ports can send.
+The audio protocol is implemented in the browser app, and the Android receiver is native (`SoundModem.kt` + `SoundReceiveActivity.kt`). There is no microphone receiver in the browser build yet; it can send only.
 
 ## Migrating a `.tex` deck
 
@@ -168,7 +182,7 @@ The detailed [flashcards-conversion-guide.md](<flashcards-conversion-guide.md>) 
 
 ## Limitations
 
-- In the single-file HTML app, MathJax, Markdown, and the QR generator are loaded from CDNs, so it needs internet access. The desktop and Android builds vendor the self-contained MathJax 3.2 SVG build and work offline.
+- The single-file browser app embeds MathJax, Markdown, the sanitizer, ZIP, PDF and QR libraries, so it works completely offline.
 - Single-dollar math is enabled for convenience. A literal dollar amount must be escaped as `\$`.
 - Equations are hidden as whole units; symbol-level hiding inside a formula is not supported.
 - No LaTeX document commands, tables, figures, bibliographies, or preamble macros.
